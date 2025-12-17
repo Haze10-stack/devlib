@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;600;700;800&family=Orbitron:wght@400;700&family=Press+Start+2P&family=Akronim&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --primary: 48 100% 60%; /* yellowish accent */
+    --primary-hover: 48 100% 50%; /* ADD THIS */
+    --primary-foreground: 0 0% 3.9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --border: 0 0% 0%; /* CHANGE TO BLACK: 0% instead of 89.8% */
+    --radius: 0rem; /* CHANGE TO 0rem for sharp corners */
+    
+    /* ADD THESE SHADOW VARIABLES */
+    --shadow-xs: 1px 1px 0px 0px hsl(var(--border));
+    --shadow-sm: 2px 2px 0px 0px hsl(var(--border));
+    --shadow: 3px 3px 0px 0px hsl(var(--border));
+    --shadow-md: 4px 4px 0px 0px hsl(var(--border));
+    --shadow-lg: 6px 6px 0px 0px hsl(var(--border));
+    --shadow-xl: 8px 8px 0px 0px hsl(var(--border));
+    --shadow-2xl: 10px 10px 0px 0px hsl(var(--border));
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --primary: 48 100% 60%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --border: 0 0% 14.9%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Starry / dotted night-sky background used for demo pages */
+  .starry {
+    background-color: #000000;
+    /* multiple radial layers for depth (small/bright + medium/dimmer) */
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,0.95) 1px, transparent 1px),
+      radial-gradient(circle, rgba(255,255,255,0.6) 1px, transparent 1px),
+      radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px);
+    background-size: 18px 18px, 48px 48px, 120px 120px;
+    background-position: 0 0, 12px 20px, 40px 60px;
+    background-repeat: repeat;
+  }
+
+  /* Akira Expanded - local font (place files into public/fonts/) */
+  /* Download from https://www.dafont.com/akira-expanded.font and place
+     akira-expanded.woff2 / akira-expanded.woff in /public/fonts */
+  @font-face {
+    font-family: 'Akira Expanded';
+    src: url('/fonts/akira-expanded.woff2') format('woff2'),
+         url('/fonts/akira-expanded.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+}
